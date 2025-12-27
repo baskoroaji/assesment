@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PurchaseOrderStatus{
+  PENDING_APPROVAL
+  PENDING_RECIEVED
+  REJECTED
+  RECEIVED
+}
+
+model PurchaseOrder {
+  id        Int   @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  status    PurchaseOrderStatus @default(PENDING_APPROVAL)
+  items     PurchaseOrderItems[]
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderItems {
+  id              Int   @id @default(autoincrement())
+  purchaseOrderId Int
+  itemCode        String
+  itemName        String
+  qty             Int
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
+  inventoryLots   InventoryLot[]
+  @@unique([purchaseOrderId, itemCode])
+  @@map("purchase_order_items")
+}
+
+model InventoryLot {
+  id                  Int   @id @default(autoincrement())
+  purchaseOrderItemId Int   
+  lotNumber           String @unique
+  qty                 Int
+  purchaseOrderItems   PurchaseOrderItems @relation(fields: [purchaseOrderItemId], references: [id])
+  
+  @@map("inventory_lots")
+}
+

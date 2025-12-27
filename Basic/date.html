@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript" src="diff_date.js"></script>
+</head>
+
+<body>
+    <div>
+        <label>
+        From date
+        <input type="date" id="startDate" oninput="calculateDayDifference()">
+    </label>
+    </div>
+    
+    <br>
+<div>
+    <label>
+        to Date
+        <input type="date" id="endDate" oninput="calculateDayDifference()">
+    </label>
+</div>
+    <br>
+
+<div>
+    <label>
+        Day Difference
+        <input type="number" id="dayDifference" oninput="changeDayDifference()">
+    </label>
+</div>
+    <br>
+
+<div>
+    <input type="checkbox" id="calculateDays" onclick="calculateDayDifference()"/>
+    <label>Include end date in calculation</label>
+  </div>
+    
+    
+</body>
+</html>
